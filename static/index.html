@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Manager</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-film"></i> Cinema Manager
+            </a>
+            <ul class="navbar-nav">
+                <li><a class="nav-link" href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a class="nav-link" href="/admin"><i class="fas fa-cog"></i> Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container">
+            <h1>
+                <i class="fas fa-film"></i> Welcome to Cinema Manager
+            </h1>
+            <p>Choose your room, select a movie, and book your perfect seat!</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 style="text-align: center; margin: 2rem 0;">
+            <i class="fas fa-door-open"></i> Available Rooms
+        </h2>
+        
+        <div class="row" id="rooms-container">
+            <!-- Rooms will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Movie Selection Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-calendar-alt"></i> Movie Schedule
+                </h5>
+                <button type="button" class="btn-close" onclick="closeModal('movieModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="schedules-container">
+                    <!-- Schedules will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seat Selection Modal -->
+    <div class="modal" id="seatModal">
+        <div class="modal-content" style="max-width: 1000px;">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-chair"></i> Select Your Seat
+                </h5>
+                <button type="button" class="btn-close" onclick="closeModal('seatModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                    <div>
+                        <div class="screen">
+                            <i class="fas fa-tv"></i> SCREEN
+                        </div>
+                        <div id="seats-container" class="seats-container">
+                            <!-- Seats will be loaded here -->
+                        </div>
+                        <div class="seat-legend">
+                            <span><span class="seat available"></span> Available</span>
+                            <span><span class="seat booked"></span> Booked</span>
+                            <span><span class="seat selected"></span> Selected</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="booking-form">
+                            <h6 style="margin-bottom: 1rem;">
+                                <i class="fas fa-info-circle"></i> Booking Details
+                            </h6>
+                            <div id="booking-details">
+                                <!-- Booking details will be shown here -->
+                            </div>
+                            <form id="booking-form">
+                                <div class="form-group">
+                                    <label for="customer-name" class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" id="customer-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="customer-email" class="form-label">Email (Optional)</label>
+                                    <input type="email" class="form-control" id="customer-email">
+                                </div>
+                                <button type="submit" class="btn-custom" style="width: 100%;">
+                                    <i class="fas fa-check"></i> Confirm Booking
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Cinema Manager. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
