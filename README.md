@@ -29,6 +29,40 @@ A modern cinema management system built with FastAPI, featuring room management,
 
 ## Installation
 
+### Option 1: Docker (Recommended)
+
+#### Using Docker Compose (Easiest)
+```bash
+# Clone the repository
+git clone <repository-url>
+cd Cinema
+
+# Build and run with Docker Compose
+docker-compose up --build
+
+# Or run in background
+docker-compose up -d --build
+```
+
+#### Using Docker directly
+```bash
+# Clone the repository
+git clone <repository-url>
+cd Cinema
+
+# Build the Docker image
+docker build -t cinema-app .
+
+# Run with sample data and start the application
+docker run -p 8000:8000 -v $(pwd)/cinema.db:/app/cinema.db cinema-app
+
+# Or run interactively to add sample data first
+docker run -it -p 8000:8000 -v $(pwd)/cinema.db:/app/cinema.db cinema-app python add_sample_data.py
+docker run -p 8000:8000 -v $(pwd)/cinema.db:/app/cinema.db cinema-app python run.py
+```
+
+### Option 2: Local Installation
+
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
@@ -60,6 +94,58 @@ A modern cinema management system built with FastAPI, featuring room management,
    - Main application: http://localhost:8000
    - Admin panel: http://localhost:8000/admin
    - API documentation: http://localhost:8000/docs
+
+## Docker Setup
+
+The application includes complete Docker support with the following files:
+
+### Docker Files
+- `Dockerfile` - Multi-stage Docker image with Python 3.11, security optimizations, and health checks
+- `docker-compose.yml` - Easy deployment with automatic sample data initialization
+- `.dockerignore` - Optimized build context excluding unnecessary files
+
+### Docker Features
+- ✅ **Multi-stage optimization** - Efficient layer caching
+- ✅ **Security** - Non-root user for container security
+- ✅ **Health checks** - Container health monitoring
+- ✅ **Volume persistence** - Database survives container restarts
+- ✅ **Sample data** - Automatic initialization with sample movies and rooms
+- ✅ **Production ready** - Proper environment setup
+
+### Docker Commands
+
+#### Build and Run
+```bash
+# Build the image
+docker build -t cinema-app .
+
+# Run with volume mount for database persistence
+docker run -p 8000:8000 -v $(pwd)/cinema.db:/app/cinema.db cinema-app
+```
+
+#### Development with Docker
+```bash
+# Run with hot reload (development)
+docker run -p 8000:8000 -v $(pwd):/app -v $(pwd)/cinema.db:/app/cinema.db cinema-app
+
+# Access container shell
+docker run -it cinema-app /bin/bash
+```
+
+#### Docker Compose
+```bash
+# Start all services
+docker-compose up
+
+# Start in background
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# Stop services
+docker-compose down
+```
 
 ## Default Admin Credentials
 
@@ -201,6 +287,9 @@ Cinema/
 ├── run.py                   # Application entry point
 ├── add_sample_data.py       # Sample data population script
 ├── cinema.db               # SQLite database file
+├── Dockerfile              # Docker image configuration
+├── docker-compose.yml      # Docker Compose configuration
+├── .dockerignore           # Docker build context exclusions
 ├── README.md               # This file
 ├── QUICK_START.md          # Quick start guide
 ```

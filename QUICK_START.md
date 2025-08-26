@@ -3,17 +3,50 @@
 
 ## 🚀 Get Started in 3 Steps
 
-### 1. Install Dependencies
+### Option 1: Docker (Recommended) 🐳
+
+#### Using Docker Compose (Easiest)
+```bash
+# 1. Clone and navigate
+git clone <repository-url>
+cd Cinema
+
+# 2. Build and run
+docker-compose up --build
+
+# 3. Access the application
+# Main App: http://localhost:8000
+# Admin Panel: http://localhost:8000/admin
+```
+
+#### Using Docker directly
+```bash
+# 1. Clone and navigate
+git clone <repository-url>
+cd Cinema
+
+# 2. Build and run
+docker build -t cinema-app .
+docker run -p 8000:8000 -v $(pwd)/cinema.db:/app/cinema.db cinema-app
+
+# 3. Access the application
+# Main App: http://localhost:8000
+# Admin Panel: http://localhost:8000/admin
+```
+
+### Option 2: Local Installation 💻
+
+#### 1. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Add Sample Data
+#### 2. Add Sample Data
 ```bash
 python add_sample_data.py
 ```
 
-### 3. Run the Application
+#### 3. Run the Application
 ```bash
 python run.py
 ```
@@ -61,6 +94,7 @@ python run.py
 - **Frontend**: HTML, CSS, JavaScript, Bootstrap 5
 - **Authentication**: Custom JWT tokens with SHA-256 password hashing
 - **Code Quality**: PEP 8 compliant with comprehensive docstrings
+- **Containerization**: Docker with multi-stage builds and health checks
 
 ## 📁 Project Structure
 
@@ -83,6 +117,9 @@ Cinema/
 ├── run.py                  # Application entry point
 ├── add_sample_data.py      # Sample data population script
 ├── cinema.db              # SQLite database file
+├── Dockerfile             # Docker image configuration
+├── docker-compose.yml     # Docker Compose configuration
+├── .dockerignore          # Docker build context exclusions
 ├── README.md              # Full documentation
 ├── QUICK_START.md         # This file
 ```
@@ -93,6 +130,48 @@ Cinema/
 - **3 Rooms**: Red Room, Blue Room, Green Room
 - **4 Movies**: The Adventure, Ghost Hunters, The hatik of the nur, Iron Man 4
 - **8 Schedules**: Multiple showtimes for today and tomorrow
+
+## 🐳 Docker Commands
+
+### Quick Docker Operations
+```bash
+# Start with Docker Compose
+docker-compose up --build
+
+# Run in background
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# Stop services
+docker-compose down
+
+# Rebuild and restart
+docker-compose up --build --force-recreate
+```
+
+### Direct Docker Commands
+```bash
+# Build image
+docker build -t cinema-app .
+
+# Run container
+docker run -p 8000:8000 -v $(pwd)/cinema.db:/app/cinema.db cinema-app
+
+# Run with development volume mount
+docker run -p 8000:8000 -v $(pwd):/app -v $(pwd)/cinema.db:/app/cinema.db cinema-app
+
+# Access container shell
+docker run -it cinema-app /bin/bash
+```
+
+### Docker Features
+- ✅ **Automatic sample data** - No manual setup required
+- ✅ **Database persistence** - Data survives container restarts
+- ✅ **Health checks** - Container monitoring
+- ✅ **Security optimized** - Non-root user
+- ✅ **Production ready** - Optimized for deployment
 
 ## 🔧 Customization
 
